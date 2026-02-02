@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEPROP | Admin Control Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #fafafa; color: #000; }
+        .admin-sidebar-link.active { background: black; color: white; border-radius: 0; }
+        
+        /* Animasi Transisi Halus */
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar Sidebar */
+        aside::-webkit-scrollbar { width: 4px; }
+        aside::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="adminPanel" class="min-h-screen flex">
+        <aside class="w-72 bg-white border-r border-zinc-200 fixed h-full z-50 flex flex-col">
+            <div class="p-10">
+                <h2 class="text-2xl font-black italic tracking-tighter uppercase">Cineprop.</h2>
+            </div>
+            
+            <nav class="flex-1 px-6 space-y-2 overflow-y-auto">
+                <p class="px-4 text-[8px] font-black text-zinc-300 uppercase tracking-[0.3em] mb-4">Core Management</p>
+                <button onclick="showAdminSection('User')" class="admin-sidebar-link active w-full text-left px-4 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition">Manage User</button>
+                <button onclick="showAdminSection('Alat')" class="admin-sidebar-link w-full text-left px-4 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition">Manage Alat</button>
+                <button onclick="showAdminSection('Kategori')" class="admin-sidebar-link w-full text-left px-4 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition">Kategori</button>
+                
+                <p class="px-4 pt-8 text-[8px] font-black text-zinc-300 uppercase tracking-[0.3em] mb-4">Transaction</p>
+                <button onclick="showAdminSection('Peminjaman')" class="admin-sidebar-link w-full text-left px-4 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition">Peminjaman</button>
+                <button onclick="showAdminSection('Pengembalian')" class="admin-sidebar-link w-full text-left px-4 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition">Pengembalian</button>
+                
+                <p class="px-4 pt-8 text-[8px] font-black text-zinc-300 uppercase tracking-[0.3em] mb-4">System</p>
+                <button onclick="showAdminSection('Log')" class="admin-sidebar-link w-full text-left px-4 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition">Log Aktivitas</button>
+            </nav>
+
+            <div class="p-6 border-t border-zinc-100 bg-white">
+                <div class="group flex items-center justify-between p-3 hover:bg-zinc-50 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-900 flex items-center justify-center">
+                            <span class="text-white text-[10px] font-black uppercase tracking-tighter italic">AD</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-black uppercase tracking-widest leading-none">Super Admin</span>
+                            <span class="text-[9px] text-zinc-400 mt-1">administrator@cineprop.com</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full mt-4 text-left px-3 py-3 text-[9px] font-black uppercase tracking-[0.2em] text-red-600 hover:bg-red-50 transition italic border border-transparent hover:border-red-100">
+                    Sign Out System →
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-72 p-16">
+            <header class="flex justify-between items-end mb-16 fade-in">
+                <div>
+                    <h3 id="sectionTitle" class="text-5xl font-black italic uppercase tracking-tighter">Manage User</h3>
+                    <p class="text-zinc-400 text-[10px] font-bold uppercase tracking-[0.4em] mt-3">Centralized Database Control</p>
+                </div>
+            </header>
+
+            <div id="mainContainer" class="fade-in">
+                </div>
+        </main>
+    </div>
+
+    <script>
+        function showAdminSection(section) {
+            // Update Active Link
+            document.querySelectorAll('.admin-sidebar-link').forEach(l => {
+                l.classList.toggle('active', l.innerText.toLowerCase().includes(section.toLowerCase()));
+            });
+
+            // Update Header Title
+            document.getElementById('sectionTitle').innerText = `Manage ${section}`;
+            
+            // Container dikosongkan (Polos)
+            document.getElementById('mainContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
